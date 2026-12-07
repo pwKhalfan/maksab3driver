@@ -3,12 +3,12 @@ import 'package:sixam_mart_delivery/util/enums.dart';
 import 'package:sixam_mart_delivery/util/images.dart';
 
 class AppConstants {
-  static const String appName = '6amMart Delivery';
+  static const String appName = 'TAUSEEL MAKSAB | توصيل مكسب';
   static const double appVersion = 4.2; // Flutter SDK 3.47.5
   static const String fontFamily = 'Roboto';
   static const AppMode appMode = AppMode.delivery;
 
-  static const String baseUrl = 'http://127.0.0.1:8000';
+  static const String baseUrl = 'https://v3.maksab.om';
 
   static const String polylineMapKey = 'YOUR_MAP_KEY_HERE';
   static const String configUri = '/api/v1/config';

@@ -25,7 +25,7 @@ class _WithdrawBottomSheetState extends State<WithdrawBottomSheet> {
   final TextEditingController noteController = TextEditingController();
   final TextInputFormatter _amountInputFormatter = TextInputFormatter.withFunction((oldValue, newValue) {
     final String text = newValue.text;
-    if (text.isEmpty || RegExp(r'^\d*\.?\d{0,2}$').hasMatch(text)) {
+    if (text.isEmpty || PriceConverterHelper.isValidAmountInput(text)) {
       return newValue;
     }
     return oldValue;
@@ -41,7 +41,7 @@ class _WithdrawBottomSheetState extends State<WithdrawBottomSheet> {
   void initState() {
     super.initState();
 
-    amountController.text = "${widget.withdrawAmount}";
+    amountController.text = PriceConverterHelper.toFixedAmount(widget.withdrawAmount);
     Get.find<DisbursementController>().updateSelectedWithdrawMethod(shouldUpdate: false);
     Get.find<DisbursementController>().setMethod(isUpdate: false);
   }
@@ -253,7 +253,7 @@ class _WithdrawBottomSheetState extends State<WithdrawBottomSheet> {
                       Map<String, dynamic> data = {};
                       data['id'] = disburseController.widthDrawMethods?[disburseController.selectedMethodIndex!].id.toString();
                       double amountValue = double.tryParse(amountController.text.trim()) ?? 0.0;
-                      data['amount'] = amountValue.toStringAsFixed(2);
+                      data['amount'] = PriceConverterHelper.toFixedAmount(amountValue);
                       data['sender_note'] = noteController.text.trim();
 
                       for (int i = 0; i < disburseController.methodFields.length; i++) {
